@@ -94,7 +94,6 @@ Guide for organizing documentation content following the following Documentation
 1. **Introduction** (see @page-opening.instructions.md)
    - Problem or goal statement
    - Brief solution overview
-   - Technical summary for advanced users (nice to have when it's 2-3 sentences, but optional)
    - Prerequisites
 
 2. **Steps or Approach**
