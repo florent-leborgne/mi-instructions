@@ -88,13 +88,19 @@ Run: `@3-tasks/page-opening.instructions.md`
 
 **What to optimize:**
 - H1 title (unique, descriptive, with anchor)
-- Opening paragraph (purpose and value, don't repeat description)
-- Requirements section (add if missing within first 50 lines)
+- Opening paragraph that:
+  - Defines what the feature/tool/capability IS (when relevant)
+  - Explains what it DOES and how it works
+  - Communicates VALUE and benefits
+  - States the page purpose/scope
+  - **Don't sacrifice useful definitions for brevity**
+- Requirements section (add if appropriate - see dedicated guidelines)
 - Use substitutions correctly (no hardcoded product names)
 - Remove version references to pre-9.0 (these docs are for Stack 9+)
 - Fix all linting errors in opening section
 
 **References needed:**
+- `@3-tasks/requirements-section.instructions.md` - For Requirements section guidelines
 - `@2-syntax/substitutions.instructions.md` - For product names and features
 - `@2-syntax/style-guide.instructions.md` - For Vale linting rules
 - `@2-syntax/applies-to.instructions.md` - For inline applies_to syntax (if needed)
@@ -132,7 +138,7 @@ For each file:
    - **If either condition exists, mark it and remember it throughout all subsequent steps**
 5. **Optimize H1** if needed (keep admonitions unchanged if present)
 6. **Improve opening paragraph** if needed (work around admonitions, don't touch them)
-7. **Add Requirements section** if missing (SKIP if overview page OR if you're unsure)
+7. **Add Requirements section** if appropriate (see `@3-tasks/requirements-section.instructions.md` - SKIP if overview page, obvious prerequisites, or would add no value)
 8. **Replace hardcoded names** with substitutions (but not inside admonitions you're preserving)
 9. **Remove pre-9.0 version references** (e.g., change "version 8.11 or later" to just "{{product.kibana}}")
 10. **Run linting** on the file
@@ -292,7 +298,12 @@ Each file should have:
 **Standard Optimization:**
 - ✅ Complete, accurate frontmatter
 - ✅ Clear, unique, searchable H1 with anchor
-- ✅ Opening paragraph that states purpose and value
+- ✅ Opening paragraph that:
+  - Defines what the feature/tool IS (when relevant)
+  - Explains what it DOES and how it works
+  - Communicates VALUE and benefits
+  - States page purpose and scope
+  - **Preserves useful definitions and explanations** (don't over-simplify)
 - ✅ Requirements section (if appropriate - **NOT for overview pages**)
 - ✅ **For overview pages**: Value proposition and key capabilities clearly stated
 - ✅ All substitutions used correctly in opening
@@ -311,6 +322,7 @@ Each file should have:
 **This task uses:**
 - `@3-tasks/frontmatter-audit.instructions.md` - Main task file
 - `@3-tasks/page-opening.instructions.md` - Main task file
+- `@3-tasks/requirements-section.instructions.md` - Detailed Requirements guidelines
 - `@2-syntax/substitutions.instructions.md` - Reference
 - `@2-syntax/applies-to.instructions.md` - Reference
 - `@2-syntax/frontmatter-structure.instructions.md` - Reference

@@ -246,3 +246,4 @@ After adding or updating frontmatter:
 - **Frontmatter audit**: See `@3-tasks/frontmatter-audit.instructions.md` for audit procedures
 - **Page openings**: See `@3-tasks/page-opening.instructions.md` for H1 and opening paragraph guidance
 
+

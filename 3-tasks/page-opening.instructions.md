@@ -79,40 +79,56 @@ navigation_title: "Configure ML alerts"
 
 ## Step 3: Opening Paragraph (Lines 2-4)
 
-The opening paragraph immediately follows the H1 and states the page's purpose and value.
+The opening paragraph immediately follows the H1 and serves multiple purposes:
+- **Define** what the feature/tool/capability IS (if relevant to the page)
+- **Explain** what it DOES and how it works
+- **Communicate** its value and benefits
+- **State** the page's purpose and scope
+
+**Critical principle**: Don't sacrifice important definitions and feature explanations for brevity. The opening should help readers understand what they're working with, not just what the page covers.
 
 ### For Tutorials
 
-Focus on what the user will learn and accomplish (not what you'll "teach"):
+Define what the feature is, explain how it works, and state what the tutorial covers:
 
 ```markdown
-In this tutorial, you'll learn the fundamentals of creating dashboards. You'll explore 
-how to add visualizations, apply filters, and share your work with your team. By the end, 
-you'll understand the core workflows for building effective dashboards.
+Elasticsearch Query Language ({{esql}}) makes it easier to explore and analyze your 
+{{product.elasticsearch}} data directly in **Discover**. {{esql}} uses a piped syntax 
+where you chain commands together to filter, transform, and aggregate data without 
+needing to switch between different query interfaces. This tutorial walks you through 
+querying sample data with {{esql}}, from basic field selection to complex filtering 
+and visualization.
 ```
 
 **Guidelines:**
+- Define what the feature/technology IS
+- Explain HOW IT WORKS (key characteristics or approach)
+- State what the tutorial COVERS (scope and progression)
+- Include valuable context that helps users understand what they'll be working with
 - State learning outcomes clearly
-- Mention the workflows they'll explore
-- Keep opening paragraph concise (2-4 sentences max)
-- **Don't include technical details** that belong in the body (e.g., how features work, comparisons with other approaches)
-- **Don't emphasize sample data** in the intro (mention in prerequisites)
+- Don't emphasize sample data in the intro (mention in prerequisites)
 - Only include time estimates if actually tested
 - **Don't duplicate content** from other sections of the page
 
 ### For How-To Guides
 
-Briefly state the problem or goal and indicate the approach:
+Define what the feature is, explain what it does, and state how this guide helps:
 
 ```markdown
-To enable anomaly detection for your data, you need to create a machine learning job.
-This guide shows you how to configure detection rules, set bucket spans, and start the job.
+Pattern analysis in **Discover** helps you find patterns in unstructured log messages by 
+performing categorization analysis on text fields. It creates categories based on message 
+structures, displays their distribution in a chart, and provides example documents for each 
+pattern. This makes it easier to identify common log patterns, filter out noise, and focus 
+on anomalous messages during troubleshooting.
 ```
 
 **Guidelines:**
-- State the problem/goal
-- Indicate the solution approach
-- Keep it concise
+- Define what the feature/capability IS
+- Explain WHAT IT DOES and how it works
+- State the VALUE/benefits users gain
+- Indicate what the guide covers
+- Include technical details that help users understand the feature
+- Don't sacrifice useful definitions for brevity
 
 ### For Reference Documentation
 
