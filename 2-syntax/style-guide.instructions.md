@@ -87,6 +87,25 @@ Link text **MUST** be descriptive of the destination. **NEVER** use "click here"
 
 **Bad**: Configure the settings for API keys, SSL certificates and timeouts.
 
+### Bullet List Punctuation
+
+**ALWAYS** end bullet list items that are complete sentences with a period (or appropriate punctuation).
+
+**Good**:
+- Configure the settings before deploying.
+- You can also use the API to manage resources.
+- Run the command from the project root directory.
+
+**Bad**:
+- Configure the settings before deploying
+- You can also use the API to manage resources
+- Run the command from the project root directory
+
+**Note:** Fragment list items (incomplete sentences) do not require ending punctuation:
+- API keys
+- SSL certificates
+- Timeout settings
+
 ## Vale Linting Compliance
 
 All content must comply with Vale linting rules. The Elastic style rules are located at platform-specific paths:
@@ -286,6 +305,7 @@ Don't use words that sound condescending, inaccessible, or excluding:
 
 - Don't repeat the H1 title verbatim in the first sentence
 - Don't repeat the frontmatter description in the opening paragraph
+- Don't have two consecutive paragraphs that repeat each other in the introduction
 - Each sentence should add new value
 
 ## Related Instructions

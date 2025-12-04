@@ -9,7 +9,9 @@ The page opening consists of:
 2. Opening paragraph (2-4 lines) stating purpose and value
 3. Requirements section (if not already present within first 50 lines)
 
-**Key principle**: Don't repeat the frontmatter description. The opening should provide fresh context and value.
+**Key principles**:
+- Don't repeat the frontmatter description. The opening should provide fresh context and value.
+- Don't have two consecutive paragraphs that repeat each other. Each paragraph should add new information or perspective.
 
 ## Step 1: Classify the Documentation Type
 
@@ -325,6 +327,7 @@ When specific content applies to certain products/versions, use inline `applies_
 - [ ] H1 includes anchor in brackets `[anchor-name]`
 - [ ] Navigation title added if H1 > 50 characters
 - [ ] Opening paragraph does NOT repeat frontmatter description
+- [ ] Consecutive paragraphs in opening do NOT repeat each other
 - [ ] Opening paragraph immediately conveys purpose and value
 - [ ] Requirements section added (if not already present in first 50 lines)
 - [ ] ALL substitutions used correctly (no product names hardcoded)

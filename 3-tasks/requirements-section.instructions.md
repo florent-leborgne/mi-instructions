@@ -10,10 +10,12 @@ This guide explains when and how to add Requirements sections to documentation p
 
 ### ✅ Always Include
 
-**1. Permissions**
-- Specify the exact permission type: **Read**, **Create**, **Edit**, **Delete**
-- Specify which features need permissions (e.g., "Dashboard", "Saved Objects")
-- Example: `**Edit** permissions for the **Dashboard** feature in {{product.kibana}}`
+**1. Privileges**
+- Specify the exact privilege level: **All**, **Read**, or **None**
+- Specify which features need privileges (e.g., "Dashboard", "Saved Objects")
+- Example: `**All** privilege for the **Dashboard** feature in {{product.kibana}}`
+
+**Note:** In Kibana, per-feature privileges are named **All**, **Read**, and **None**. Do not use "Create", "Edit", or "Delete" as these are not valid Kibana privilege levels.
 
 **2. Non-Obvious Prerequisites**
 - Data that must be ingested first
@@ -26,11 +28,11 @@ This guide explains when and how to add Requirements sections to documentation p
 
 **Examples of good prerequisites:**
 ```markdown
-- [Data indexed into {{product.elasticsearch}}](/manage-data/ingest.md) and a [data view](../data-views.md) configured
-- An NDJSON file containing the dashboard and its related objects
-- A target dashboard to navigate to (for dashboard drilldowns)
-- A URL template that can include dynamic variables (for URL drilldowns)
-- Access to **Stack Management** in {{product.kibana}}
+- [Data indexed into {{product.elasticsearch}}](/manage-data/ingest.md) and a [data view](../data-views.md) configured.
+- An NDJSON file containing the dashboard and its related objects.
+- A target dashboard to navigate to (for dashboard drilldowns).
+- A URL template that can include dynamic variables (for URL drilldowns).
+- Access to **Stack Management** in {{product.kibana}}.
 ```
 
 ### ❌ Don't Include
@@ -77,7 +79,7 @@ To create dashboards, you need:
   If you don't have data at hand and still want to explore dashboards, you can import one of the [sample data sets](../../manage-data/ingest/sample-data.md) available.
   ::::
 
-* **Edit** permissions for the **Dashboard** feature. If that's not the case, you might get a read-only indicator. A {{product.kibana}} administrator can [grant you the required privileges](../../deploy-manage/users-roles/kibana-privileges.md).
+* **All** privilege for the **Dashboard** feature. If that's not the case, you might get a read-only indicator. A {{product.kibana}} administrator can [grant you the required privileges](../../deploy-manage/users-roles/kibana-privileges.md).
 ```
 
 ### Use Simple Paragraph When:
@@ -94,7 +96,7 @@ To create dashboards, you need:
 ```markdown
 # Duplicate a dashboard [duplicate-dashboard]
 
-Create a copy of an existing dashboard in {{product.kibana}} to customize it independently. You need **Read** permissions for the source dashboard and **Create** permissions for the **Dashboard** feature.
+Create a copy of an existing dashboard in {{product.kibana}} to customize it independently. You need the **Read** privilege for the source dashboard and the **All** privilege for the **Dashboard** feature.
 
 1. Open the dashboard you want to duplicate.
 2. Exit the edit mode...
@@ -131,7 +133,7 @@ Use a descriptive anchor that relates to the page:
 ```markdown
 ## Requirements [edit-dashboard-requirements]
 
-To edit a dashboard, you need **Edit** permissions for the **Dashboard** feature in {{product.kibana}}.
+To edit a dashboard, you need the **All** privilege for the **Dashboard** feature in {{product.kibana}}.
 ```
 
 **Multiple requirements:**
@@ -140,10 +142,10 @@ To edit a dashboard, you need **Edit** permissions for the **Dashboard** feature
 
 To add drilldowns to dashboard panels, you need:
 
-* **Edit** permissions for the **Dashboard** feature in {{product.kibana}}
-* An existing dashboard with at least one panel that supports drilldowns
-* For dashboard drilldowns: A target dashboard to navigate to
-* For URL drilldowns: A URL template that can include dynamic variables from the clicked data
+* **All** privilege for the **Dashboard** feature in {{product.kibana}}.
+* An existing dashboard with at least one panel that supports drilldowns.
+* For dashboard drilldowns: A target dashboard to navigate to.
+* For URL drilldowns: A URL template that can include dynamic variables from the clicked data.
 ```
 
 **Requirements with explanation:**
@@ -152,9 +154,9 @@ To add drilldowns to dashboard panels, you need:
 
 To import dashboards, you need:
 
-* **Create** and **Edit** permissions for the **Dashboard** and **Saved Objects** features in {{product.kibana}}
-* An NDJSON file containing the dashboard and its related objects
-* Access to **Stack Management** in {{product.kibana}}
+* **All** privilege for the **Dashboard** and **Saved Objects** features in {{product.kibana}}.
+* An NDJSON file containing the dashboard and its related objects.
+* Access to **Stack Management** in {{product.kibana}}.
 ```
 
 ### Placement
@@ -203,19 +205,16 @@ To create dashboards, you need:
 - Reference documents features, not usage
 - Exception: API reference might mention authentication requirements
 
-## Permission Types Reference
+## Privilege Types Reference
 
-When listing permissions, use these exact formats:
+When listing privileges, use these exact formats:
 
-**Basic permission types:**
-- **Read** permissions - View existing items
-- **Create** permissions - Create new items
-- **Edit** permissions - Modify existing items
-- **Delete** permissions - Remove items
+**Kibana per-feature privilege levels:**
+- **All** privilege - Full access (create, edit, delete)
+- **Read** privilege - View existing items only
+- **None** - No access to the feature
 
-**Combined permissions:**
-- **Create** and **Edit** permissions - When both are needed
-- **All** permissions - When full access is required
+**Important:** Do not use "Create", "Edit", or "Delete" as privilege levels. These are not valid Kibana privilege names. Use **All** when users need to create or modify items.
 
 **Feature-specific:**
 - **Dashboard** feature
@@ -226,9 +225,9 @@ When listing permissions, use these exact formats:
 
 **Examples:**
 ```markdown
-✅ **Edit** permissions for the **Dashboard** feature in {{product.kibana}}
-✅ **Create** and **Edit** permissions for the **Dashboard** and **Saved Objects** features
-✅ **All** permissions for the **Stack Management** feature
+✅ **All** privilege for the **Dashboard** feature in {{product.kibana}}
+✅ **All** privilege for the **Dashboard** and **Saved Objects** features
+✅ **Read** privilege for the **Dashboard** feature in {{product.kibana}}
 ```
 
 ## Examples from Dashboard Documentation
@@ -247,13 +246,13 @@ To create or edit dashboards, you need:
   If you don't have data at hand and still want to explore dashboards, you can import one of the [sample data sets](../../manage-data/ingest/sample-data.md) available.
   ::::
 
-* **Edit** permissions for the **Dashboard** feature. If that's not the case, you might get a read-only indicator. A {{product.kibana}} administrator can [grant you the required privileges](../../deploy-manage/users-roles/kibana-privileges.md).
+* **All** privilege for the **Dashboard** feature. If that's not the case, you might get a read-only indicator. A {{product.kibana}} administrator can [grant you the required privileges](../../deploy-manage/users-roles/kibana-privileges.md).
 ```
 
 **Why this works:**
 - Data + data views are real prerequisites
 - Includes helpful tip about sample data
-- Explains what happens without permissions
+- Explains what happens without privileges
 - Has explanation text that justifies H2 section
 
 ### Example 2: Specific Task Prerequisites
@@ -264,13 +263,13 @@ To create or edit dashboards, you need:
 
 To add controls to a dashboard, you need:
 
-* **Edit** permissions for the **Dashboard** feature in {{product.kibana}}
-* An existing dashboard open in **Edit** mode
-* A [data view](../find-and-organize/data-views.md) configured with fields available for filtering
+* **All** privileges for the **Dashboard** feature in {{product.kibana}}.
+* An existing dashboard open in **Edit** mode.
+* A [data view](../find-and-organize/data-views.md) configured with fields available for filtering.
 ```
 
 **Why this works:**
-- Lists permission needed
+- Lists privilege needed
 - Mentions dashboard must be in Edit mode (not obvious to newcomers)
 - Data view requirement is specific and useful
 
@@ -280,7 +279,7 @@ To add controls to a dashboard, you need:
 ```markdown
 ## Requirements [arrange-panels-requirements]
 
-To organize dashboard panels, you need **Edit** permissions for the **Dashboard** feature in {{product.kibana}}.
+To organize dashboard panels, you need **All** privileges for the **Dashboard** feature in {{product.kibana}}.
 ```
 
 **Why this works:**
@@ -288,7 +287,7 @@ To organize dashboard panels, you need **Edit** permissions for the **Dashboard*
 - No bullet list needed for single item
 - Could potentially be a paragraph instead, but page has other H2 sections
 
-### Example 4: Distinguishing Permission Types
+### Example 4: Distinguishing Privilege Levels
 **File:** `duplicate-dashboards.md`
 
 ```markdown
@@ -296,14 +295,14 @@ To organize dashboard panels, you need **Edit** permissions for the **Dashboard*
 
 To duplicate a dashboard, you need:
 
-* **Read** permissions for the source dashboard
-* **Create** permissions for the **Dashboard** feature in {{product.kibana}}
+* **Read** privilege for the source dashboard.
+* **All** privilege for the **Dashboard** feature in {{product.kibana}}.
 ```
 
 **Why this works:**
-- Distinguishes Read vs Create permissions (useful!)
-- Makes clear you can duplicate dashboards you can't edit
-- Helps users understand permission model
+- Distinguishes Read vs All privilege (useful!)
+- Makes clear you can duplicate dashboards you can only view
+- Helps users understand privilege model
 
 ## Anti-Patterns to Avoid
 
@@ -365,13 +364,14 @@ There are three types of controls:  ← This content is now orphaned!
 Before adding a Requirements section, verify:
 
 - [ ] At least one requirement is non-obvious from the page context
-- [ ] Permissions are specific (Read/Create/Edit/Delete) and mention the feature
+- [ ] Privileges are specific (All/Read/None) and mention the feature
 - [ ] No obvious items like "an existing [thing]" on "Edit [thing]" pages
 - [ ] No generic items like "access to Kibana" or "Elasticsearch must be running"
 - [ ] Section placement is after intro, before procedures
 - [ ] Format (H2 section vs paragraph) matches page structure
 - [ ] Any explanatory text justifies using an H2 section
 - [ ] Requirements help users succeed, not just check boxes
+- [ ] Bullet list items that are complete sentences end with a period
 
 ## Related Instructions
 
